@@ -1,0 +1,8 @@
+{
+  "name": "Remix ShifaCare Mobile Pharmacy",
+  "description": "Mobile-first pharmacy app with bento motion widgets, offer sliders, catalog, loyalty points program, prescription upload, pharmacist care, and health blog \u0026 news.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

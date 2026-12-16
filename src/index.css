@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* 60-30-10 Bento Color System */
+  /* 60% Dominant: Clean White & Warm Stone Trays */
+  --color-bento-bg: #F7F7F5;
+  --color-bento-tray: #EEEEEA;
+  --color-bento-card: #FFFFFF;
+
+  /* 30% Secondary: Deep Navy */
+  --color-bento-navy: #191645;
+  --color-bento-navy-hover: #26225E;
+
+  /* 10% Accent: Fresh Mint-Emerald */
+  --color-bento-mint: #43C6AC;
+  --color-bento-mint-ink: #148C76;
+  --color-bento-mint-soft: #E8F8F4;
+
+  /* Hierarchy Neutral */
+  --color-bento-muted: #888888;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #E8E8E3;
+    color: #191645;
+    overflow-x: hidden;
+  }
+}
+
+/* Bento Soft Outer Tray (60% neutral surface grouping) */
+.bento-tray {
+  background-color: #EEEEEA;
+  border-radius: 18px;
+}
+
+/* Bento Inner White Card (60% dominant white card) */
+.bento-card {
+  background-color: #FFFFFF;
+  border-radius: 14px;
+  border: 1px solid rgba(25, 22, 69, 0.06);
+  box-shadow: 0 1px 2px rgba(25, 22, 69, 0.04);
+}
+
+/* Bento 30% Featured Deep Navy Card */
+.bento-navy-card {
+  background-color: #191645;
+  color: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(25, 22, 69, 0.14);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================== PRINT / PDF EXPORT (A4 PORTRAIT FOR WHATSAPP) ==================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pitch-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important;
+  }
+
+  .pitch-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
